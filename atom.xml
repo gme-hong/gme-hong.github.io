@@ -72,9 +72,9 @@
     <id>https://gme-hong.github.io/2026/10/10/DeepSeek-V4.1-Flash/</id>
     <link href="https://gme-hong.github.io/2026/10/10/DeepSeek-V4.1-Flash/"/>
     <published>2026-10-10T02:09:58.000Z</published>
-    <summary>原文发布在 gme-hong.notion.site</summary>
+    <summary>DeepSeek-V4.1-Flash 模型架构与推理特性梳理笔记，涵盖核心模块设计、注意力机制与高效推理要点分析。</summary>
     <title>DeepSeek-V4.1-Flash</title>
-    <updated>2026-10-31T01:07:42.658Z</updated>
+    <updated>2026-12-10T05:13:06.903Z</updated>
   </entry>
   <entry>
     <author>
@@ -88,9 +88,9 @@
     <id>https://gme-hong.github.io/2026/09/18/Attention-KV-Cache/</id>
     <link href="https://gme-hong.github.io/2026/09/18/Attention-KV-Cache/"/>
     <published>2026-09-18T04:00:00.000Z</published>
-    <summary>原文发布在 gme-hong.notion.site</summary>
+    <summary>梳理大模型中 Attention 架构（MHA / GQA / MLA 等）与 KV Cache 内存管理机制的协同演化脉络与推理优化思路。</summary>
     <title>Attention与KV Cache管理机制的协同演化</title>
-    <updated>2026-10-31T01:07:42.657Z</updated>
+    <updated>2026-12-10T05:13:07.115Z</updated>
   </entry>
   <entry>
     <author>
