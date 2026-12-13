@@ -10,7 +10,7 @@
   <rights>All rights reserved 2026, OpticHong</rights>
   <subtitle>AI Infra · Inference Acceleration · MLLM</subtitle>
   <title>OpticHong's Blog</title>
-  <updated>2026-11-12T08:28:44.217Z</updated>
+  <updated>2026-12-13T03:41:55.505Z</updated>
   <entry>
     <author>
       <name>OpticHong</name>
@@ -22,7 +22,7 @@
     <published>2026-11-12T08:25:00.000Z</published>
     <summary>DeepSeek V4.1 Flash 的 EPD（Encoder / Prefill / Decode）三段分离部署：超节点上各机的权重放置、后 20 层全局 KV 由 H_20 投影得到，以及滑动窗口 KV 必须用最后 128 个 token replay 补全的原因。</summary>
     <title>DeepSeek V4.1 Flash 分布式部署研究</title>
-    <updated>2026-11-12T08:28:44.217Z</updated>
+    <updated>2026-12-13T03:41:55.505Z</updated>
   </entry>
   <entry>
     <author>
@@ -36,7 +36,7 @@
     <published>2026-11-07T10:20:00.000Z</published>
     <summary>D3Tree：学习剪枝块扩散草稿树，通过路径存活评分与批次级节点预算提高验证效率，提供中英双语方法介绍、交互图解与实验结果。</summary>
     <title>D3Tree: Learning to Prune Block-Diffusion Draft Trees for Efficient Verification</title>
-    <updated>2026-11-07T10:30:04.819Z</updated>
+    <updated>2026-12-13T03:41:55.505Z</updated>
   </entry>
   <entry>
     <author>
@@ -50,7 +50,7 @@
     <published>2026-10-30T07:00:00.000Z</published>
     <summary>Uni-LaSpec：面向视觉语言模型的负载自适应推测解码，结合视觉证据选择与动态验证调度，提供中英双语方法介绍、交互图解和实验结果。</summary>
     <title>Seeing What Matters, Verifying What Pays: Load-Adaptive Speculative Decoding for Vision-Language Models</title>
-    <updated>2026-11-07T10:30:04.820Z</updated>
+    <updated>2026-12-13T03:41:55.505Z</updated>
   </entry>
   <entry>
     <author>
@@ -63,7 +63,7 @@
     <published>2026-10-10T02:09:58.000Z</published>
     <summary>DeepSeek-V4.1-Flash 模型架构与推理特性梳理笔记，涵盖核心模块设计、注意力机制与高效推理要点分析。</summary>
     <title>DeepSeek-V4.1-Flash</title>
-    <updated>2026-12-10T05:13:06.903Z</updated>
+    <updated>2026-12-13T03:41:55.505Z</updated>
   </entry>
   <entry>
     <author>
@@ -76,7 +76,7 @@
     <published>2026-09-18T04:00:00.000Z</published>
     <summary>梳理大模型中 Attention 架构（MHA / GQA / MLA 等）与 KV Cache 内存管理机制的协同演化脉络与推理优化思路。</summary>
     <title>Attention与KV Cache管理机制的协同演化</title>
-    <updated>2026-12-10T05:13:07.115Z</updated>
+    <updated>2026-12-13T03:41:55.504Z</updated>
   </entry>
   <entry>
     <author>
@@ -92,7 +92,7 @@
 <li><input disabled="" type="checkbox"> 泰山 | 山东 · 泰安 | 海拔]]>
     </summary>
     <title>Hiking Record</title>
-    <updated>2026-10-31T01:07:42.658Z</updated>
+    <updated>2026-12-13T03:41:55.505Z</updated>
   </entry>
   <entry>
     <author>
@@ -107,7 +107,7 @@
       <![CDATA[<p>周末黄山徒步后回来的头一天，我写下这篇博客。思绪感慨万千，感觉工作、科研的缰绳还没把我这匹短暂脱缰的牛马给拉回来！我的 +1 和 +2 mentor]]>
     </summary>
     <title>黄山 · 初见</title>
-    <updated>2026-10-31T01:07:42.659Z</updated>
+    <updated>2026-12-13T03:41:55.505Z</updated>
   </entry>
   <entry>
     <author>
@@ -126,7 +126,7 @@
                      lazyload]]>
     </summary>
     <title>一行响应头</title>
-    <updated>2026-10-31T01:07:42.658Z</updated>
+    <updated>2026-12-13T03:41:55.505Z</updated>
   </entry>
   <entry>
     <author>
@@ -142,19 +142,19 @@
 <h2 id="夏令营经典题型"><a href="#夏令营经典题型" class="headerlink"]]>
     </summary>
     <title>机式指南</title>
-    <updated>2026-09-08T08:20:00.971Z</updated>
+    <updated>2026-12-13T03:41:55.505Z</updated>
   </entry>
   <entry>
     <author>
       <name>OpticHong</name>
     </author>
     <category term="Thinking" scheme="https://gme-hong.github.io/tags/Thinking/"/>
-    <id>https://gme-hong.github.io/2024/11/13/Reflections/</id>
-    <link href="https://gme-hong.github.io/2024/11/13/Reflections/"/>
+    <id>https://gme-hong.github.io/2024/11/12/Reflections/</id>
+    <link href="https://gme-hong.github.io/2024/11/12/Reflections/"/>
     <published>2024-11-12T18:10:37.000Z</published>
     <summary>Here's something encrypted, password is required to continue reading.</summary>
     <title>一封跨越半个世纪的来信引发的思考</title>
-    <updated>2026-09-11T14:40:32.036Z</updated>
+    <updated>2026-12-13T03:41:55.505Z</updated>
   </entry>
   <entry>
     <author>
@@ -167,7 +167,7 @@
       <![CDATA[<h3 id="Preface"><a href="#Preface" class="headerlink"]]>
     </summary>
     <title>_._</title>
-    <updated>2026-09-08T08:20:00.954Z</updated>
+    <updated>2026-12-13T03:41:55.505Z</updated>
   </entry>
   <entry>
     <author>
@@ -183,7 +183,7 @@
                      src="/images/loading.svg"]]>
     </summary>
     <title>成功上岸 | 中科大 | 风雨同舟，我们阔步向前</title>
-    <updated>2026-09-08T08:20:00.950Z</updated>
+    <updated>2026-12-13T03:41:55.505Z</updated>
   </entry>
   <entry>
     <author>
@@ -200,7 +200,7 @@
                      lazyload]]>
     </summary>
     <title>Accepted | RA-L | Maiden work</title>
-    <updated>2026-09-08T08:20:00.944Z</updated>
+    <updated>2026-12-13T03:41:55.505Z</updated>
   </entry>
   <entry>
     <author>
@@ -214,7 +214,7 @@
       <![CDATA[<div class="callout callout--simple red mb-4 rounded-small shadow-redefine-flat bg-(--callout-bg-color) p-3 pl-1 relative flex flex-row]]>
     </summary>
     <title>Film Record</title>
-    <updated>2025-09-21T13:24:23.347Z</updated>
+    <updated>2026-12-13T03:41:55.505Z</updated>
   </entry>
   <entry>
     <author>
@@ -231,7 +231,7 @@
                      src="/images/loading.svg"]]>
     </summary>
     <title>组内团建</title>
-    <updated>2026-09-08T08:20:00.966Z</updated>
+    <updated>2026-12-13T03:41:55.505Z</updated>
   </entry>
   <entry>
     <author>
@@ -244,7 +244,7 @@
       <![CDATA[<p>I was elated today because my instructor praised my dissertation proposal at the group meeting. Of course, I was not present because of]]>
     </summary>
     <title>A thought-provoking sentence</title>
-    <updated>2026-09-11T14:40:32.037Z</updated>
+    <updated>2026-12-13T03:41:55.505Z</updated>
   </entry>
   <entry>
     <author>
@@ -259,7 +259,7 @@
       <![CDATA[<h2 id="Lab5-文件系统"><a href="#Lab5-文件系统" class="headerlink" title="Lab5 文件系统"></a>Lab5 文件系统</h2><h3 id="1-文件系统"><a href="#1-文件系统"]]>
     </summary>
     <title>XV6 File System</title>
-    <updated>2026-09-08T08:20:00.965Z</updated>
+    <updated>2026-12-13T03:41:55.505Z</updated>
   </entry>
   <entry>
     <author>
@@ -274,6 +274,6 @@
       <![CDATA[<h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>作为一名非专精于NLP算法的同学，去详细论述ChatGPT的底层原理是很困难的。但好在最近为了搭建一个轻量化的RGM(Robotic]]>
     </summary>
     <title>ChatGPT 打开潘多拉魔盒，行业壁垒逐步瓦解</title>
-    <updated>2026-09-08T08:20:00.942Z</updated>
+    <updated>2026-12-13T03:41:55.505Z</updated>
   </entry>
 </feed>
