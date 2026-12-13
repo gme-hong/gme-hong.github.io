@@ -1,0 +1,1 @@
+.markdown-body li.task-list-item,.markdown-body li:has(> input[type=checkbox]),.markdown-body li:has(> p > input[type=checkbox]){list-style:none!important;margin-left:2px!important}.markdown-body li input[type=checkbox]{margin-right:.4em;vertical-align:-.08em}
