@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="796" viewBox="0 0 1600 796" role="img" aria-labelledby="title desc" font-family="Inter, Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+<title id="title">Attention 与推理缓存的两条演进路线</title>
+<desc id="desc">上方按模型示例展示 Softmax 注意力的 KV 共享、压缩与稀疏访问。下方展示从线性累加到门控及误差修正。Qwen3-Next 每四层含三层 GDN 和一层全注意力。</desc>
+<metadata>https://arxiv.org/abs/2412.06464 https://arxiv.org/abs/2510.26692 https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct https://huggingface.co/docs/transformers/model_doc/deepseek_v4</metadata>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="46" y="65" text-anchor="start" font-size="40" font-weight="750" fill="#132c48">Attention 与推理缓存的协同演化</text>
+<text x="1554" y="60" text-anchor="end" font-size="18" font-weight="700" fill="#516a83">ATTENTION   /   01</text>
+<text x="47" y="107" text-anchor="start" font-size="23" font-weight="500" fill="#415b75">同一段历史，可以逐条保存、按需检索，也可以每读入一个 token 就更新一次状态。</text>
+<path d="M46 134H1554" stroke="#cfdeea" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<rect x="46" y="164" width="8" height="35" rx="4" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<text x="70" y="191" text-anchor="start" font-size="29" font-weight="720" fill="#165aa8">Softmax Attention   /   KV Cache</text>
+<text x="1550" y="189" text-anchor="end" font-size="21" font-weight="500" fill="#415b75">从全量检索到稀疏访问，按代表模型列举</text>
+<path d="M65 281H1535" stroke="#165aa8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<text x="175" y="249" text-anchor="middle" font-size="27" font-weight="700" fill="#132c48">MHA</text>
+<circle cx="175" cy="281" r="17" fill="#e5f1ff"/>
+<circle cx="175" cy="281" r="8" fill="#165aa8"/>
+<text x="175" y="328" text-anchor="middle" font-size="21" font-weight="500" fill="#415b75">LLaMA · 2023</text>
+<text x="175" y="365" text-anchor="middle" font-size="23" font-weight="650" fill="#165aa8">每个头独立存 KV</text>
+<text x="425" y="249" text-anchor="middle" font-size="27" font-weight="700" fill="#132c48">GQA</text>
+<circle cx="425" cy="281" r="17" fill="#e5f1ff"/>
+<circle cx="425" cy="281" r="8" fill="#165aa8"/>
+<text x="425" y="328" text-anchor="middle" font-size="21" font-weight="500" fill="#415b75">Qwen2 · 2024</text>
+<text x="425" y="365" text-anchor="middle" font-size="23" font-weight="650" fill="#165aa8">组内共享 KV</text>
+<text x="675" y="249" text-anchor="middle" font-size="27" font-weight="700" fill="#132c48">MLA</text>
+<circle cx="675" cy="281" r="17" fill="#e5f1ff"/>
+<circle cx="675" cy="281" r="8" fill="#165aa8"/>
+<text x="675" y="328" text-anchor="middle" font-size="21" font-weight="500" fill="#415b75">DeepSeek-V2 · 2024</text>
+<text x="675" y="365" text-anchor="middle" font-size="23" font-weight="650" fill="#165aa8">缓存低维潜变量</text>
+<text x="925" y="249" text-anchor="middle" font-size="27" font-weight="700" fill="#132c48">DSA</text>
+<circle cx="925" cy="281" r="17" fill="#e5f1ff"/>
+<circle cx="925" cy="281" r="8" fill="#165aa8"/>
+<text x="925" y="328" text-anchor="middle" font-size="21" font-weight="500" fill="#415b75">DeepSeek-V3.2 · 2025</text>
+<text x="925" y="365" text-anchor="middle" font-size="23" font-weight="650" fill="#165aa8">按查询选 Top-k</text>
+<text x="1175" y="249" text-anchor="middle" font-size="27" font-weight="700" fill="#132c48">CSA</text>
+<circle cx="1175" cy="281" r="17" fill="#e5f1ff"/>
+<circle cx="1175" cy="281" r="8" fill="#165aa8"/>
+<text x="1175" y="328" text-anchor="middle" font-size="21" font-weight="500" fill="#415b75">DeepSeek-V4 · 2026</text>
+<text x="1175" y="365" text-anchor="middle" font-size="23" font-weight="650" fill="#165aa8">4 倍压缩后再筛选</text>
+<text x="1425" y="249" text-anchor="middle" font-size="27" font-weight="700" fill="#132c48">HCA</text>
+<circle cx="1425" cy="281" r="17" fill="#e5f1ff"/>
+<circle cx="1425" cy="281" r="8" fill="#165aa8"/>
+<text x="1425" y="328" text-anchor="middle" font-size="21" font-weight="500" fill="#415b75">DeepSeek-V4 · 2026</text>
+<text x="1425" y="365" text-anchor="middle" font-size="23" font-weight="650" fill="#165aa8">128 倍压缩历史</text>
+<path d="M46 394H1554" stroke="#cfdeea" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<rect x="46" y="421" width="8" height="35" rx="4" fill="#007768" stroke="none" stroke-width="1.5"/>
+<text x="70" y="448" text-anchor="start" font-size="29" font-weight="720" fill="#007768">Linear Attention   /   State Cache</text>
+<text x="1550" y="446" text-anchor="end" font-size="21" font-weight="500" fill="#415b75">每层保留当前状态，解码时大小不随序列长度增长</text>
+<path d="M65 538H1535" stroke="#007768" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<text x="200" y="506" text-anchor="middle" font-size="27" font-weight="700" fill="#132c48">Linear Transformer</text>
+<circle cx="200" cy="538" r="17" fill="#e1f5ef"/>
+<circle cx="200" cy="538" r="8" fill="#007768"/>
+<text x="200" y="585" text-anchor="middle" font-size="21" font-weight="500" fill="#415b75">2020</text>
+<text x="200" y="622" text-anchor="middle" font-size="23" font-weight="650" fill="#007768">累加键值外积</text>
+<text x="500" y="506" text-anchor="middle" font-size="27" font-weight="700" fill="#132c48">GLA</text>
+<circle cx="500" cy="538" r="17" fill="#e1f5ef"/>
+<circle cx="500" cy="538" r="8" fill="#007768"/>
+<text x="500" y="585" text-anchor="middle" font-size="21" font-weight="500" fill="#415b75">ICML · 2024</text>
+<text x="500" y="622" text-anchor="middle" font-size="23" font-weight="650" fill="#007768">门控衰减历史信息</text>
+<text x="800" y="506" text-anchor="middle" font-size="27" font-weight="700" fill="#132c48">DeltaNet</text>
+<circle cx="800" cy="538" r="17" fill="#e1f5ef"/>
+<circle cx="800" cy="538" r="8" fill="#007768"/>
+<text x="800" y="585" text-anchor="middle" font-size="21" font-weight="500" fill="#415b75">并行算法 · 2024</text>
+<text x="800" y="622" text-anchor="middle" font-size="23" font-weight="650" fill="#007768">按预测误差修正</text>
+<text x="1100" y="506" text-anchor="middle" font-size="27" font-weight="700" fill="#132c48">Gated DeltaNet</text>
+<circle cx="1100" cy="538" r="17" fill="#e1f5ef"/>
+<circle cx="1100" cy="538" r="8" fill="#007768"/>
+<text x="1100" y="585" text-anchor="middle" font-size="21" font-weight="500" fill="#415b75">GDN · 2024</text>
+<text x="1100" y="622" text-anchor="middle" font-size="23" font-weight="650" fill="#007768">先衰减，再修正</text>
+<text x="1400" y="506" text-anchor="middle" font-size="27" font-weight="700" fill="#132c48">Kimi Delta Attention</text>
+<circle cx="1400" cy="538" r="17" fill="#e1f5ef"/>
+<circle cx="1400" cy="538" r="8" fill="#007768"/>
+<text x="1400" y="585" text-anchor="middle" font-size="21" font-weight="500" fill="#415b75">KDA · 2025</text>
+<text x="1400" y="622" text-anchor="middle" font-size="23" font-weight="650" fill="#007768">逐通道控制衰减</text>
+<rect x="46" y="659" width="1508" height="109" rx="14" fill="#f1f6fa" stroke="none" stroke-width="1.5"/>
+<text x="71" y="704" text-anchor="start" font-size="26" font-weight="700" fill="#132c48">混合架构</text>
+<text x="71" y="739" text-anchor="start" font-size="22" font-weight="600" fill="#415b75">Qwen3-Next</text>
+<rect x="288" y="680" width="132" height="66" rx="9" fill="#007768" stroke="none" stroke-width="1.5"/>
+<text x="354" y="721" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">GDN</text>
+<path d="M425 713H441m-9 -7 9 7 -9 7" stroke="#516a83" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<rect x="447" y="680" width="132" height="66" rx="9" fill="#007768" stroke="none" stroke-width="1.5"/>
+<text x="513" y="721" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">GDN</text>
+<path d="M584 713H600m-9 -7 9 7 -9 7" stroke="#516a83" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<rect x="606" y="680" width="132" height="66" rx="9" fill="#007768" stroke="none" stroke-width="1.5"/>
+<text x="672" y="721" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">GDN</text>
+<path d="M743 713H759m-9 -7 9 7 -9 7" stroke="#516a83" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<rect x="765" y="680" width="132" height="66" rx="9" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<text x="831" y="721" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">Full</text>
+<text x="926" y="723" text-anchor="start" font-size="28" font-weight="700" fill="#132c48">× 12</text>
+<path d="M1035 681V746" stroke="#cfdeea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<text x="1060" y="704" text-anchor="start" font-size="23" font-weight="600" fill="#132c48">36 层更新状态，12 层保留逐条 KV。</text>
+<text x="1060" y="739" text-anchor="start" font-size="22" font-weight="500" fill="#415b75">全注意力层的缓存仍随上下文增长。</text>
+</svg>

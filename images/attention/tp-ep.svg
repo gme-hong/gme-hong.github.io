@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1036" viewBox="0 0 1600 1036" role="img" aria-labelledby="title desc" font-family="Inter, Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+<title id="title">张量并行与专家并行</title>
+<desc id="desc">左图为输入维切分的行并行线性层，右图为 Top-1 路由的专家并行。下方比较按头并行时 KV 与状态的切分。</desc>
+<metadata>https://arxiv.org/abs/2412.06464 https://arxiv.org/abs/2510.26692 https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct https://docs.nvidia.com/megatron/moe</metadata>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="46" y="65" text-anchor="start" font-size="40" font-weight="750" fill="#132c48">TP 与 EP 如何分配计算</text>
+<text x="1554" y="60" text-anchor="end" font-size="18" font-weight="700" fill="#516a83">ATTENTION   /   03</text>
+<text x="47" y="107" text-anchor="start" font-size="23" font-weight="500" fill="#415b75">以 4 张 GPU 为例。张量并行切分同一层的计算，专家并行按路由结果分发 token。</text>
+<path d="M46 134H1554" stroke="#cfdeea" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<rect x="46" y="164" width="743" height="572" rx="15" fill="#fff" stroke="#cfdeea" stroke-width="1.5"/>
+<rect x="47" y="165" width="741" height="81" rx="14" fill="#e5f1ff" stroke="none" stroke-width="1.5"/>
+<rect x="47" y="222" width="741" height="24" rx="0" fill="#e5f1ff" stroke="none" stroke-width="1.5"/>
+<text x="71" y="216" text-anchor="start" font-size="30" font-weight="750" fill="#165aa8">TP   张量并行</text>
+<text x="761" y="214" text-anchor="end" font-size="20" font-weight="600" fill="#165aa8">线性层  /  按输入维切分</text>
+<text x="417" y="288" text-anchor="middle" font-size="24" font-weight="650" fill="#132c48">同一批 token 的输入 X 和权重 W 配对切分</text>
+<rect x="85" y="313" width="162" height="43" rx="6" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<text x="166" y="342" text-anchor="middle" font-size="23" font-weight="650" fill="#fff">X₀  ·  W₀</text>
+<rect x="253" y="313" width="162" height="43" rx="6" fill="#03738b" stroke="none" stroke-width="1.5"/>
+<text x="334" y="342" text-anchor="middle" font-size="23" font-weight="650" fill="#fff">X₁  ·  W₁</text>
+<rect x="421" y="313" width="162" height="43" rx="6" fill="#3953a2" stroke="none" stroke-width="1.5"/>
+<text x="502" y="342" text-anchor="middle" font-size="23" font-weight="650" fill="#fff">X₂  ·  W₂</text>
+<rect x="589" y="313" width="162" height="43" rx="6" fill="#167763" stroke="none" stroke-width="1.5"/>
+<text x="670" y="342" text-anchor="middle" font-size="23" font-weight="650" fill="#fff">X₃  ·  W₃</text>
+<text x="417" y="393" text-anchor="middle" font-size="21" font-weight="650" fill="#165aa8">每张卡处理所有 token 的一部分特征</text>
+<path d="M166 408V433m-7 -9 7 9 7 -9" stroke="#165aa8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<rect x="85" y="443" width="162" height="141" rx="10" fill="#f7fafd" stroke="#cfdeea" stroke-width="1.5"/>
+<text x="166" y="476" text-anchor="middle" font-size="22" font-weight="700" fill="#132c48">GPU 0</text>
+<rect x="95" y="491" width="142" height="40" rx="6" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<text x="166" y="519" text-anchor="middle" font-size="21" font-weight="650" fill="#fff">X₀ W₀</text>
+<text x="166" y="565" text-anchor="middle" font-size="20" font-weight="600" fill="#132c48">局部结果 Y₀</text>
+<path d="M166 591V614m-7 -9 7 9 7 -9" stroke="#165aa8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M334 408V433m-7 -9 7 9 7 -9" stroke="#03738b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<rect x="253" y="443" width="162" height="141" rx="10" fill="#f7fafd" stroke="#cfdeea" stroke-width="1.5"/>
+<text x="334" y="476" text-anchor="middle" font-size="22" font-weight="700" fill="#132c48">GPU 1</text>
+<rect x="263" y="491" width="142" height="40" rx="6" fill="#03738b" stroke="none" stroke-width="1.5"/>
+<text x="334" y="519" text-anchor="middle" font-size="21" font-weight="650" fill="#fff">X₁ W₁</text>
+<text x="334" y="565" text-anchor="middle" font-size="20" font-weight="600" fill="#132c48">局部结果 Y₁</text>
+<path d="M334 591V614m-7 -9 7 9 7 -9" stroke="#03738b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M502 408V433m-7 -9 7 9 7 -9" stroke="#3953a2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<rect x="421" y="443" width="162" height="141" rx="10" fill="#f7fafd" stroke="#cfdeea" stroke-width="1.5"/>
+<text x="502" y="476" text-anchor="middle" font-size="22" font-weight="700" fill="#132c48">GPU 2</text>
+<rect x="431" y="491" width="142" height="40" rx="6" fill="#3953a2" stroke="none" stroke-width="1.5"/>
+<text x="502" y="519" text-anchor="middle" font-size="21" font-weight="650" fill="#fff">X₂ W₂</text>
+<text x="502" y="565" text-anchor="middle" font-size="20" font-weight="600" fill="#132c48">局部结果 Y₂</text>
+<path d="M502 591V614m-7 -9 7 9 7 -9" stroke="#3953a2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M670 408V433m-7 -9 7 9 7 -9" stroke="#167763" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<rect x="589" y="443" width="162" height="141" rx="10" fill="#f7fafd" stroke="#cfdeea" stroke-width="1.5"/>
+<text x="670" y="476" text-anchor="middle" font-size="22" font-weight="700" fill="#132c48">GPU 3</text>
+<rect x="599" y="491" width="142" height="40" rx="6" fill="#167763" stroke="none" stroke-width="1.5"/>
+<text x="670" y="519" text-anchor="middle" font-size="21" font-weight="650" fill="#fff">X₃ W₃</text>
+<text x="670" y="565" text-anchor="middle" font-size="20" font-weight="600" fill="#132c48">局部结果 Y₃</text>
+<path d="M670 591V614m-7 -9 7 9 7 -9" stroke="#167763" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<rect x="85" y="624" width="666" height="52" rx="9" fill="#e5f1ff" stroke="none" stroke-width="1.5"/>
+<text x="417" y="658" text-anchor="middle" font-size="24" font-weight="680" fill="#165aa8">All-Reduce   ·   Y = Y₀ + Y₁ + Y₂ + Y₃</text>
+<text x="417" y="714" text-anchor="middle" font-size="21" font-weight="500" fill="#415b75">各卡得到完整输出，与未切分的线性层等价。</text>
+<rect x="811" y="164" width="743" height="572" rx="15" fill="#fff" stroke="#cfdeea" stroke-width="1.5"/>
+<rect x="812" y="165" width="741" height="81" rx="14" fill="#fff0df" stroke="none" stroke-width="1.5"/>
+<rect x="812" y="222" width="741" height="24" rx="0" fill="#fff0df" stroke="none" stroke-width="1.5"/>
+<text x="836" y="216" text-anchor="start" font-size="30" font-weight="750" fill="#ae480e">EP   专家并行</text>
+<text x="1526" y="214" text-anchor="end" font-size="20" font-weight="600" fill="#ae480e">MoE  /  Top-1 路由示例</text>
+<text x="1182" y="288" text-anchor="middle" font-size="24" font-weight="650" fill="#132c48">Router 为每个 token 选择一个专家</text>
+<rect x="888" y="313" width="86" height="43" rx="7" fill="#ae480e" stroke="none" stroke-width="1.5"/>
+<text x="931" y="342" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">tok 1</text>
+<rect x="989" y="313" width="86" height="43" rx="7" fill="#7150af" stroke="none" stroke-width="1.5"/>
+<text x="1032" y="342" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">tok 2</text>
+<rect x="1090" y="313" width="86" height="43" rx="7" fill="#087b64" stroke="none" stroke-width="1.5"/>
+<text x="1133" y="342" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">tok 3</text>
+<rect x="1191" y="313" width="86" height="43" rx="7" fill="#bb3f58" stroke="none" stroke-width="1.5"/>
+<text x="1234" y="342" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">tok 4</text>
+<rect x="1292" y="313" width="86" height="43" rx="7" fill="#ae480e" stroke="none" stroke-width="1.5"/>
+<text x="1335" y="342" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">tok 5</text>
+<rect x="1393" y="313" width="86" height="43" rx="7" fill="#7150af" stroke="none" stroke-width="1.5"/>
+<text x="1436" y="342" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">tok 6</text>
+<text x="1182" y="393" text-anchor="middle" font-size="21" font-weight="650" fill="#ae480e">All-to-All   ·   按专家分发</text>
+<path d="M931 408V433m-7 -9 7 9 7 -9" stroke="#ae480e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<rect x="850" y="443" width="162" height="141" rx="10" fill="#f7fafd" stroke="#cfdeea" stroke-width="1.5"/>
+<text x="931" y="476" text-anchor="middle" font-size="22" font-weight="700" fill="#132c48">GPU 0</text>
+<rect x="860" y="491" width="142" height="40" rx="6" fill="#ae480e" stroke="none" stroke-width="1.5"/>
+<text x="931" y="519" text-anchor="middle" font-size="21" font-weight="650" fill="#fff">Expert 0</text>
+<text x="931" y="565" text-anchor="middle" font-size="20" font-weight="600" fill="#132c48">tok 1, 5</text>
+<path d="M931 591V614m-7 -9 7 9 7 -9" stroke="#ae480e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M1099 408V433m-7 -9 7 9 7 -9" stroke="#7150af" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<rect x="1018" y="443" width="162" height="141" rx="10" fill="#f7fafd" stroke="#cfdeea" stroke-width="1.5"/>
+<text x="1099" y="476" text-anchor="middle" font-size="22" font-weight="700" fill="#132c48">GPU 1</text>
+<rect x="1028" y="491" width="142" height="40" rx="6" fill="#7150af" stroke="none" stroke-width="1.5"/>
+<text x="1099" y="519" text-anchor="middle" font-size="21" font-weight="650" fill="#fff">Expert 1</text>
+<text x="1099" y="565" text-anchor="middle" font-size="20" font-weight="600" fill="#132c48">tok 2, 6</text>
+<path d="M1099 591V614m-7 -9 7 9 7 -9" stroke="#7150af" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M1267 408V433m-7 -9 7 9 7 -9" stroke="#087b64" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<rect x="1186" y="443" width="162" height="141" rx="10" fill="#f7fafd" stroke="#cfdeea" stroke-width="1.5"/>
+<text x="1267" y="476" text-anchor="middle" font-size="22" font-weight="700" fill="#132c48">GPU 2</text>
+<rect x="1196" y="491" width="142" height="40" rx="6" fill="#087b64" stroke="none" stroke-width="1.5"/>
+<text x="1267" y="519" text-anchor="middle" font-size="21" font-weight="650" fill="#fff">Expert 2</text>
+<text x="1267" y="565" text-anchor="middle" font-size="20" font-weight="600" fill="#132c48">tok 3</text>
+<path d="M1267 591V614m-7 -9 7 9 7 -9" stroke="#087b64" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M1435 408V433m-7 -9 7 9 7 -9" stroke="#bb3f58" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<rect x="1354" y="443" width="162" height="141" rx="10" fill="#f7fafd" stroke="#cfdeea" stroke-width="1.5"/>
+<text x="1435" y="476" text-anchor="middle" font-size="22" font-weight="700" fill="#132c48">GPU 3</text>
+<rect x="1364" y="491" width="142" height="40" rx="6" fill="#bb3f58" stroke="none" stroke-width="1.5"/>
+<text x="1435" y="519" text-anchor="middle" font-size="21" font-weight="650" fill="#fff">Expert 3</text>
+<text x="1435" y="565" text-anchor="middle" font-size="20" font-weight="600" fill="#132c48">tok 4</text>
+<path d="M1435 591V614m-7 -9 7 9 7 -9" stroke="#bb3f58" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<rect x="850" y="624" width="666" height="52" rx="9" fill="#fff0df" stroke="none" stroke-width="1.5"/>
+<text x="1182" y="658" text-anchor="middle" font-size="24" font-weight="680" fill="#ae480e">All-to-All   ·   将专家输出发回原卡</text>
+<text x="1182" y="714" text-anchor="middle" font-size="21" font-weight="500" fill="#415b75">按原 token 顺序重排，多专家路由还需加权合并。</text>
+<text x="46" y="792" text-anchor="start" font-size="29" font-weight="700" fill="#132c48">混合注意力中的缓存分布</text>
+<text x="1554" y="790" text-anchor="end" font-size="21" font-weight="500" fill="#516a83">以注意力头可均分、无复制的 TP 布局为例</text>
+<rect x="46" y="818" width="743" height="126" rx="12" fill="#e5f1ff" stroke="none" stroke-width="1.5"/>
+<rect x="68" y="857" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="68" y="867" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="68" y="877" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="68" y="887" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="68" y="897" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="78" y="857" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="78" y="867" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="78" y="877" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="78" y="887" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="78" y="897" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="88" y="857" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="88" y="867" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="88" y="877" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="88" y="887" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="88" y="897" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<path d="M107 881H137m-9 -7 9 7 -9 7" stroke="#165aa8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<rect x="147" y="857" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="147" y="867" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="147" y="877" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="147" y="887" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="147" y="897" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="157" y="857" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="157" y="867" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="157" y="877" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="157" y="887" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="157" y="897" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="167" y="857" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="167" y="867" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="167" y="877" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="167" y="887" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="167" y="897" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="177" y="857" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="177" y="867" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="177" y="877" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="177" y="887" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="177" y="897" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="187" y="857" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="187" y="867" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="187" y="877" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="187" y="887" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="187" y="897" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="197" y="857" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="197" y="867" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="197" y="877" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="197" y="887" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="197" y="897" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="207" y="857" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="207" y="867" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="207" y="877" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="207" y="887" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<rect x="207" y="897" width="8" height="8" rx="2" fill="#165aa8" stroke="none" stroke-width="1.5"/>
+<text x="240" y="867" text-anchor="start" font-size="24" font-weight="700" fill="#165aa8">Full  /  各卡追加本地 KV 头的条目</text>
+<text x="240" y="911" text-anchor="start" font-size="21" font-weight="500" fill="#132c48">每个新 token 都要写入对应的 K 和 V。</text>
+<rect x="811" y="818" width="743" height="126" rx="12" fill="#e1f5ef" stroke="none" stroke-width="1.5"/>
+<rect x="833" y="857" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="833" y="867" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="833" y="877" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="833" y="887" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="833" y="897" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="843" y="857" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="843" y="867" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="843" y="877" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="843" y="887" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="843" y="897" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="853" y="857" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="853" y="867" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="853" y="877" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="853" y="887" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="853" y="897" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="863" y="857" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="863" y="867" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="863" y="877" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="863" y="887" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="863" y="897" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="873" y="857" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="873" y="867" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="873" y="877" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="873" y="887" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="873" y="897" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<path d="M890 881H919m-9 -7 9 7 -9 7" stroke="#007768" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<rect x="929" y="857" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="929" y="867" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="929" y="877" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="929" y="887" width="8" height="8" rx="2" fill="#dce6ee" stroke="none" stroke-width="1.5"/>
+<rect x="929" y="897" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="939" y="857" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="939" y="867" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="939" y="877" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="939" y="887" width="8" height="8" rx="2" fill="#dce6ee" stroke="none" stroke-width="1.5"/>
+<rect x="939" y="897" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="949" y="857" width="8" height="8" rx="2" fill="#dce6ee" stroke="none" stroke-width="1.5"/>
+<rect x="949" y="867" width="8" height="8" rx="2" fill="#dce6ee" stroke="none" stroke-width="1.5"/>
+<rect x="949" y="877" width="8" height="8" rx="2" fill="#dce6ee" stroke="none" stroke-width="1.5"/>
+<rect x="949" y="887" width="8" height="8" rx="2" fill="#dce6ee" stroke="none" stroke-width="1.5"/>
+<rect x="949" y="897" width="8" height="8" rx="2" fill="#dce6ee" stroke="none" stroke-width="1.5"/>
+<rect x="959" y="857" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="959" y="867" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="959" y="877" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="959" y="887" width="8" height="8" rx="2" fill="#dce6ee" stroke="none" stroke-width="1.5"/>
+<rect x="959" y="897" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="969" y="857" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="969" y="867" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="969" y="877" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<rect x="969" y="887" width="8" height="8" rx="2" fill="#dce6ee" stroke="none" stroke-width="1.5"/>
+<rect x="969" y="897" width="8" height="8" rx="2" fill="#007768" stroke="none" stroke-width="1.5"/>
+<text x="1005" y="867" text-anchor="start" font-size="24" font-weight="700" fill="#007768">Linear  /  各卡更新本地状态矩阵</text>
+<text x="1005" y="911" text-anchor="start" font-size="21" font-weight="500" fill="#132c48">每头维护固定形状的状态，按步更新。</text>
+<text x="800" y="999" text-anchor="middle" font-size="23" font-weight="550" fill="#415b75">EP 路由决定由哪些专家处理 token。注意力层的 KV 和循环状态仍按该层的并行布局保存。</text>
+</svg>
